@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Pete's Pet Shop</title>
+    <link href="css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <div class="row">
+            <div class="col-xs-12 col-sm-8 col-sm-push-2">
+                <h1 class="text-center">Pete's Pet Shop</h1>
+                <hr/>
+                <br/>
+            </div>
+        </div>
+
+        <!-- Filter Form -->
+        <div class="row">
+            <div class="col-xs-12 col-sm-8 col-sm-push-2">
+                <div class="form-group">
+                    <input type="text" id="breedFilter" class="form-control" placeholder="Breed">
+                </div>
+                <div class="form-group">
+                    <input type="number" id="minAgeFilter" class="form-control" placeholder="Min Age">
+                </div>
+                <div class="form-group">
+                    <input type="number" id="maxAgeFilter" class="form-control" placeholder="Max Age">
+                </div>
+                <div class="form-group">
+                    <input type="text" id="locationFilter" class="form-control" placeholder="Location">
+                </div>
+                <div class="form-group">
+                    <select id="statusFilter" class="form-control">
+                        <option value="available">Available for Adoption</option>
+                        <option value="adopted">Already Adopted</option>
+                    </select>
+                </div>
+                <button id="filterButton" class="btn btn-primary">Filter</button>
+                <hr/>
+            </div>
+        </div>
+
+        <!-- Display for Most Adopted Breed -->
+        <div class="row">
+           <div class="col-xs-12 col-sm-8 col-sm-push-2">
+              <h3>Most Adopted Breed: <span id="mostAdoptedBreed"><a href="#">Click to see</a></span></h3>
+              <hr/>
+           </div>
+        </div>
+
+        <div id="petsRow" class="row">
+            <!-- PETS LOAD HERE -->
+        </div>
+    </div>
+
+    <div id="petTemplate" style="display: none;">
+        <div class="col-sm-6 col-md-4 col-lg-3">
+            <div class="panel panel-default panel-pet">
+                <div class="panel-heading">
+                    <h3 class="panel-title">Scrappy</h3>
+                </div>
+                <div class="panel-body">
+                    <img alt="140x140" data-src="holder.js/140x140" class="img-rounded img-center" style="width: 100%;" src="images/golden-retriever.jpeg" data-holder-rendered="true">
+                    <br/><br/>
+                    <strong>Breed</strong>: <span class="pet-breed">Golden Retriever</span><br/>
+                    <strong>Age</strong>: <span class="pet-age">3</span><br/>
+                    <strong>Location</strong>: <span class="pet-location">Warren, MI</span><br/><br/>
+                    <button class="btn btn-default btn-adopt" type="button" data-id="0">Adopt</button>
+                    <br/><br/>
+                    <strong>Votes:</strong> <span class="vote-count">0</span><br/>
+                    <button class="btn btn-default btn-vote" type="button" data-id="0">Vote</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- New Donation Section -->
+    <div class="row" id="donationSection">
+        <div class="col-lg-12 text-center">
+            <h2>Total Donations:</h2>
+            <p id="totalDonations">0.0 ETH</p>
+            <h2>Support Our Pet Shop</h2>
+            <p>Your donations help us take care of the pets until they find a new home.</p>
+            <input type="number" id="donationAmount" placeholder="Amount in ETH" min="0.01" step="0.01" class="form-control" style="width: 200px; display: inline-block; margin-right: 10px;">
+            <button id="donateButton" class="btn btn-primary">Donate</button>
+        </div>
+        <footer>
+            <p>.</p>
+        </footer>
+    </div>
+
+    <!-- jQuery (necessary for Bootstrap's JavaScript plugins) -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.12.4/jquery.min.js"></script>
+    <!-- Include all compiled plugins (below), or include individual files as needed -->
+    <script src="js/bootstrap.min.js"></script>
+    <script src="js/web3.min.js"></script>
+    <script src="js/truffle-contract.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
